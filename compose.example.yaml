@@ -1,0 +1,26 @@
+services:
+  eniq-alertes:
+    build: .
+    restart: unless-stopped
+    init: true
+    shm_size: 256m
+    environment:
+      ENIQ_URL: "https://eniq.example.invalid/DOMGenius"
+      ENIQ_SITE: "Site ENiQ"
+      ENIQ_USER: ""
+      ENIQ_PASSWORD: ""
+      ENIQ_INTERVAL_MINUTES: "30"
+      # ENIQ_USER_SELECTOR: 'input[id="..."]'
+      # ENIQ_SUBMIT_SELECTOR: '[id="..."]'
+      SMTP_HOST: ""
+      SMTP_PORT: "587"
+      SMTP_TLS: "starttls"
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+      SMTP_FROM: ""
+      SMTP_TO: ""
+    volumes:
+      - etat-eniq:/data
+
+volumes:
+  etat-eniq:

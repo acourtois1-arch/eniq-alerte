@@ -1,0 +1,10 @@
+/compose.yaml
+/compose.override.yaml
+/.env
+/.env.*
+/data/
+/levels.json
+/device.json
+*.har
+*.log
+__pycache__/
